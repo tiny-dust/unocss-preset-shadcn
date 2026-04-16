@@ -4,12 +4,13 @@ import type { ThemeCSSVarKey, ThemeCSSVars, ThemeCSSVarsVariant, themes } from '
 import { themeCSSVarKeys } from './themes/v3'
 import type { ColorOptions, PresetShadcnThemeOptions } from './types'
 
-function generateColorCSSVars(color: ThemeCSSVars) {
+function generateColorCSSVars(color: ThemeCSSVars, colorFormat?: 'oklch') {
   return Object.entries(color)
     .map(([key, value]) => {
       if (!themeCSSVarKeys.includes(key as ThemeCSSVarKey))
         return ''
-      return `  --${key}: ${value};`
+      const formattedValue = colorFormat === 'oklch' ? `oklch(${value})` : value
+      return `  --${key}: ${formattedValue};`
     })
     .filter(Boolean)
     .join('\n')
@@ -54,12 +55,12 @@ body {
 export function generateGlobalStyles() {
   return `
 * {
-  border-color: oklch(var(--border));
+  border-color: var(--border);
 }
 
 body {
-  color: oklch(var(--foreground));
-  background: oklch(var(--background));
+  color: var(--foreground);
+  background: var(--background);
 }
   `
 }
@@ -98,9 +99,10 @@ export function generateCSSVars(
   theme: PresetShadcnThemeOptions,
   themesRaw: typeof themes,
   onlyOne = true,
+  colorFormat?: 'oklch',
 ): string {
   if (Array.isArray(theme))
-    return theme.map(t => generateCSSVars(t, themesRaw, false)).join('\n')
+    return theme.map(t => generateCSSVars(t, themesRaw, false, colorFormat)).join('\n')
 
   const { color = 'zinc', radius = 0.5, darkSelector = '.dark' } = theme
 
@@ -112,8 +114,8 @@ export function generateCSSVars(
   }
   else {
     const { light, dark, name } = getColorTheme(color, themesRaw)
-    const lightVars = generateColorCSSVars(light)
-    const darkVars = generateColorCSSVars(dark)
+    const lightVars = generateColorCSSVars(light, colorFormat)
+    const darkVars = generateColorCSSVars(dark, colorFormat)
 
     cssStyle += colorCSSVarsStyles(lightVars, darkVars, { radius, themeName: !onlyOne && name, darkSelector })
   }

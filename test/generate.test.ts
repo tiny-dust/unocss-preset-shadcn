@@ -3,13 +3,15 @@ import { describe, expect, it } from 'vitest'
 
 import { generateCSSVars } from '../src/generate'
 import { themes as themesV3 } from '../src/themes/v3'
-import presetShadcn from '../src/v3'
+import { themes as themesV4 } from '../src/themes/v4'
+import presetShadcn from '../src/index'
+import presetShadcnV3 from '../src/v3'
 
 const unoGenerator = await createGenerator()
 
 describe('presetShadcn()-execute-getCSS', () => {
   it('default options', async () => {
-    const presetReturn = presetShadcn()
+    const presetReturn = presetShadcnV3()
     await expect(presetReturn).toMatchFileSnapshot('snapshot/presetShadcn()-default.json')
 
     await expect(
@@ -18,7 +20,7 @@ describe('presetShadcn()-execute-getCSS', () => {
   })
 
   it('disable color', async () => {
-    const presetReturn = presetShadcn({ color: false })
+    const presetReturn = presetShadcnV3({ color: false })
     // Don't think this is needed for now
     // await expect(presetReturn).toMatchFileSnapshot('snapshot/presetShadcn()-disable_color.json')
 
@@ -28,7 +30,7 @@ describe('presetShadcn()-execute-getCSS', () => {
   })
 
   it('disable radius', async () => {
-    const presetReturn = presetShadcn({ radius: false })
+    const presetReturn = presetShadcnV3({ radius: false })
     // Don't think this is needed for now
     // await expect(presetReturn).toMatchFileSnapshot('snapshot/presetShadcn()-disable_radius.json')
 
@@ -38,7 +40,7 @@ describe('presetShadcn()-execute-getCSS', () => {
   })
 
   it('disable color and radius', async () => {
-    const presetReturn = presetShadcn({ color: false, radius: false })
+    const presetReturn = presetShadcnV3({ color: false, radius: false })
     // Don't think this is needed for now
     // await expect(presetReturn).toMatchFileSnapshot('snapshot/presetShadcn()-disable_color_and_radius.json')
 
@@ -48,7 +50,7 @@ describe('presetShadcn()-execute-getCSS', () => {
   })
 
   it('disable global styles', async () => {
-    const presetReturn = presetShadcn(undefined, { globals: false })
+    const presetReturn = presetShadcnV3(undefined, { globals: false })
     // Don't think this is needed for now
     // await expect(presetReturn).toMatchFileSnapshot('snapshot/presetShadcn()-disable_global_styles.json')
 
@@ -58,7 +60,7 @@ describe('presetShadcn()-execute-getCSS', () => {
   })
 
   it('use reka ui', async () => {
-    const presetReturn = presetShadcn(undefined, { componentLibrary: 'reka' })
+    const presetReturn = presetShadcnV3(undefined, { componentLibrary: 'reka' })
     // Don't think this is needed for now
     // await expect(presetReturn).toMatchFileSnapshot('snapshot/presetShadcn()-disable_global_styles.json')
 
@@ -198,5 +200,50 @@ describe('generate-theme-css-var', () => {
         darkSelector: '.custom-dark',
       }, themesV3),
     ).toMatchFileSnapshot('snapshot/dark-selector.css')
+  })
+})
+
+describe('presetShadcnV4()-execute-getCSS', () => {
+  it('default options', async () => {
+    const presetReturn = presetShadcn()
+    await expect(presetReturn).toMatchFileSnapshot('snapshot/presetShadcnV4()-default.json')
+
+    await expect(
+      presetReturn.preflights![0]?.getCSS({ generator: unoGenerator, theme: {} }),
+    ).toMatchFileSnapshot('snapshot/presetShadcnV4()-default-getCSS.css')
+  })
+
+  it('disable global styles', async () => {
+    const presetReturn = presetShadcn(undefined, { globals: false })
+
+    await expect(
+      presetReturn.preflights![0]?.getCSS({ generator: unoGenerator, theme: {} }),
+    ).toMatchFileSnapshot('snapshot/presetShadcnV4()-disable_global_styles-getCSS.css')
+  })
+
+  it('use reka ui', async () => {
+    const presetReturn = presetShadcn(undefined, { componentLibrary: 'reka' })
+
+    await expect(
+      presetReturn.preflights![0]?.getCSS({ generator: unoGenerator, theme: {} }),
+    ).toMatchFileSnapshot('snapshot/presetShadcnV4()-use_reka_ui-getCSS.css')
+  })
+})
+
+describe('generate-theme-css-var-v4', () => {
+  it('built in themes (oklch)', async () => {
+    await expect(
+      generateCSSVars({
+        color: 'zinc',
+        radius: 0.5,
+      }, themesV4 as any, true, 'oklch'),
+    ).toMatchFileSnapshot('snapshot/v4-zinc-0.5.css')
+
+    await expect(
+      generateCSSVars({
+        color: 'neutral',
+        radius: 0.75,
+      }, themesV4 as any, true, 'oklch'),
+    ).toMatchFileSnapshot('snapshot/v4-neutral-0.75.css')
   })
 })

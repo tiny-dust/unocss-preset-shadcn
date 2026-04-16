@@ -25,7 +25,7 @@ export function presetShadcn(
           @keyframes shadcn-collapsible-down { from{ height: 0 } to { height: var(--${componentLibrary}-collapsible-content-height)} }
           @keyframes shadcn-collapsible-up { from{ height: var(--${componentLibrary}-collapsible-content-height)} to { height: 0 } }
 
-          ${generateCSSVars(themeOptions, themes as unknown as typeof themesV3)}
+          ${generateCSSVars(themeOptions, themes as unknown as typeof themesV3, true, 'oklch')}
 
           ${globals ? generateGlobalStyles() : ''}
         `,
@@ -59,58 +59,58 @@ export function presetShadcn(
     ],
     theme: {
       colors: {
-        border: 'oklch(var(--border))',
-        input: 'oklch(var(--input))',
-        ring: 'oklch(var(--ring))',
-        background: 'oklch(var(--background))',
-        foreground: 'oklch(var(--foreground))',
+        border: 'var(--border)',
+        input: 'var(--input)',
+        ring: 'var(--ring)',
+        background: 'var(--background)',
+        foreground: 'var(--foreground)',
         primary: {
-          DEFAULT: 'oklch(var(--primary))',
-          foreground: 'oklch(var(--primary-foreground))',
+          DEFAULT: 'var(--primary)',
+          foreground: 'var(--primary-foreground)',
         },
         secondary: {
-          DEFAULT: 'oklch(var(--secondary))',
-          foreground: 'oklch(var(--secondary-foreground))',
+          DEFAULT: 'var(--secondary)',
+          foreground: 'var(--secondary-foreground)',
         },
         destructive: {
-          DEFAULT: 'oklch(var(--destructive))',
-          foreground: 'oklch(var(--destructive-foreground))',
+          DEFAULT: 'var(--destructive)',
+          foreground: 'var(--destructive-foreground)',
         },
         muted: {
-          DEFAULT: 'oklch(var(--muted))',
-          foreground: 'oklch(var(--muted-foreground))',
+          DEFAULT: 'var(--muted)',
+          foreground: 'var(--muted-foreground)',
         },
         accent: {
-          DEFAULT: 'oklch(var(--accent))',
-          foreground: 'oklch(var(--accent-foreground))',
+          DEFAULT: 'var(--accent)',
+          foreground: 'var(--accent-foreground)',
         },
         popover: {
-          DEFAULT: 'oklch(var(--popover))',
-          foreground: 'oklch(var(--popover-foreground))',
+          DEFAULT: 'var(--popover)',
+          foreground: 'var(--popover-foreground)',
         },
         card: {
-          DEFAULT: 'oklch(var(--card))',
-          foreground: 'oklch(var(--card-foreground))',
+          DEFAULT: 'var(--card)',
+          foreground: 'var(--card-foreground)',
         },
-        chart1: 'oklch(var(--chart1))',
-        chart2: 'oklch(var(--chart2))',
-        chart3: 'oklch(var(--chart3))',
-        chart4: 'oklch(var(--chart4))',
-        chart5: 'oklch(var(--chart5))',
+        'chart-1': 'var(--chart-1)',
+        'chart-2': 'var(--chart-2)',
+        'chart-3': 'var(--chart-3)',
+        'chart-4': 'var(--chart-4)',
+        'chart-5': 'var(--chart-5)',
         sidebar: {
-          DEFAULT: 'oklch(var(--sidebar-background))',
-          background: 'oklch(var(--sidebar-background))',
-          foreground: 'oklch(var(--sidebar-foreground))',
+          DEFAULT: 'var(--sidebar)',
+          background: 'var(--sidebar)',
+          foreground: 'var(--sidebar-foreground)',
           primary: {
-            DEFAULT: 'oklch(var(--sidebar-primary))',
-            foreground: 'oklch(var(--sidebar-primary-foreground))',
+            DEFAULT: 'var(--sidebar-primary)',
+            foreground: 'var(--sidebar-primary-foreground)',
           },
           accent: {
-            DEFAULT: 'oklch(var(--sidebar-accent))',
-            foreground: 'oklch(var(--sidebar-accent-foreground))',
+            DEFAULT: 'var(--sidebar-accent)',
+            foreground: 'var(--sidebar-accent-foreground)',
           },
-          border: 'oklch(var(--sidebar-border))',
-          ring: 'oklch(var(--sidebar-ring))',
+          border: 'var(--sidebar-border)',
+          ring: 'var(--sidebar-ring)',
         },
       },
       borderRadius: {
